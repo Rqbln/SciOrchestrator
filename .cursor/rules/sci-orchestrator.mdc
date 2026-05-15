@@ -1,0 +1,16 @@
+---
+description: SciOrchestrator — manuscript writing, LaTeX, venue adaptation, and review
+globs: "**/*.tex,**/*.bib,conference-papers/**,venue-profile.yaml,schemas/**,prompts/**"
+alwaysApply: false
+---
+
+# SciOrchestrator (Cursor)
+
+For scientific manuscript work in this repo:
+
+1. Load and follow [`skills/sci-orchestrator/SKILL.md`](../skills/sci-orchestrator/SKILL.md).
+2. Obey [`CLAUDE.md`](../CLAUDE.md) (contribution lock, no hallucinated citations, uncertainty tags).
+3. Read `conference-papers/` before drafting; generate or use `venue-profile.yaml`.
+4. Run critic → recommendation → tuning per schemas in `schemas/`.
+
+Invoke explicitly with **sci-orchestrator** when starting a new manuscript session.
