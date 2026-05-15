@@ -34,9 +34,11 @@ env/
 .DS_Store
 Thumbs.db
 
-# Editors
+# Editors (local IDE config — keep repo agent-agnostic)
+.cursor/
 .idea/
 .vscode/
+scripts/setup-cursor.sh
 *.swp
 *.swo
 *~
