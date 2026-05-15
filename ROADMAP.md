@@ -6,13 +6,13 @@ This roadmap tracks implementation of the skill and repository scaffold describe
 
 ## Phase 1 — Foundation (Current)
 
-**Goal:** Usable skill in Cursor with clear rules, prompts, schemas, and documentation.
+**Goal:** Usable agent skill with clear rules, prompts, schemas, and documentation.
 
 | Item | Status | Notes |
 |------|--------|-------|
 | `README.md`, `CLAUDE.md`, `ROADMAP.md` | Done | English public docs |
 | `docs/*` (architecture, philosophy, FAQ, getting started) | Done | Human + YAML spec |
-| `.cursor/skills/sci-orchestrator/SKILL.md` | Done | <500 lines, progressive disclosure |
+| `skills/sci-orchestrator/SKILL.md` | Done | <500 lines, progressive disclosure |
 | `prompts/*.txt` | Scaffold | Critic, recommendation, tuning |
 | `schemas/*.json` | Scaffold | Structured module outputs |
 | `assets/examples/*.json` | Scaffold | Few-shot calibration |

@@ -81,7 +81,7 @@ skill:
       - id: activation
         description: Load sci-orchestrator skill and CLAUDE.md constraints
         loads:
-          - .cursor/skills/sci-orchestrator/SKILL.md
+          - skills/sci-orchestrator/SKILL.md
           - CLAUDE.md
 
       - id: execution
@@ -228,7 +228,7 @@ skill:
     validators: orchestrator_and_validation_scripts
 
   paths:
-    skill_root: .cursor/skills/sci-orchestrator/
-    skill_file: .cursor/skills/sci-orchestrator/SKILL.md
+    skill_root: skills/sci-orchestrator/
+    skill_file: skills/sci-orchestrator/SKILL.md
     orchestrator: validators/orchestrator.py
     validator: validators/validate_outputs.py

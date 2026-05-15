@@ -97,15 +97,15 @@ Follow **your venue’s LLM policy**. NeurIPS distinguishes method-level AI use 
 
 ### Where is the skill file?
 
-`.cursor/skills/sci-orchestrator/SKILL.md`
+`skills/sci-orchestrator/SKILL.md`
 
 ### Does validation compile LaTeX today?
 
 **Phase 3 (roadmap).** Stubs exist in `validators/`; manual `latexmk` is recommended until Phase 3 ships.
 
-### Can I use this outside Cursor?
+### Can I use this with a different agent stack?
 
-Copy the skill folder and prompts to any agent runtime that reads `SKILL.md`-style instructions. JSON schemas remain portable.
+Yes. Copy `skills/sci-orchestrator/` and the repo prompts/schemas to any agent runtime that reads `SKILL.md`-style instructions (CLI agents, IDE plugins, API orchestrators). JSON schemas remain portable.
 
 ---
 

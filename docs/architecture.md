@@ -106,7 +106,7 @@ Schema check + (Phase 3) LaTeX compile + page limit.
 | Directory | Purpose |
 |-----------|---------|
 | `conference-papers/` | User drops target-venue PDFs — **required for adaptation** |
-| `.cursor/skills/sci-orchestrator/` | Cursor skill (`SKILL.md`, `reference.md`, `examples.md`) |
+| `skills/sci-orchestrator/` | Agent skill (`SKILL.md`, `reference.md`, `examples.md`) |
 | `prompts/` | System prompts per module |
 | `schemas/` | JSON contracts for module outputs |
 | `assets/examples/` | Golden few-shot examples |

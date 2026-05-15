@@ -144,7 +144,7 @@ The skill **discovers** which column applies:
 
 ## Phase 2 Automation (Roadmap)
 
-Planned: scripted PDF feature extraction, style file detection, automated merge into YAML. Until then, the Agent performs analysis via the skill instructions in [SKILL.md](../.cursor/skills/sci-orchestrator/SKILL.md).
+Planned: scripted PDF feature extraction, style file detection, automated merge into YAML. Until then, the agent performs analysis via the skill instructions in [SKILL.md](../skills/sci-orchestrator/SKILL.md).
 
 ---
 

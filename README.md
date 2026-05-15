@@ -1,6 +1,6 @@
 # SciOrchestrator
 
-**A modular Cursor skill that turns your research into submission-ready LaTeX — without inventing your science.**
+**A modular agent skill that turns your research into submission-ready LaTeX — without inventing your science.**
 
 SciOrchestrator is a **syntactic and structural executor**, not a scientific generator. You own the ideas, the proofs, the identification strategy, and the bibliography. The agent owns the LaTeX: structure, typography, cross-references, tables, and venue-specific formatting — learned from **papers you provide** for your target conference or journal.
 
@@ -98,7 +98,7 @@ flowchart TD
 1. **Clone** this repository into your project (or add it as a submodule).
 2. **Drop 3–5 accepted papers** from your target venue into [`conference-papers/`](conference-papers/) (PDF or LaTeX source if available).
 3. **Prepare inputs**: one-sentence contribution, results/figures, verified `references.bib`.
-4. **Invoke the skill** in Cursor: ask to use `sci-orchestrator` to draft or format your manuscript for that venue.
+4. **Invoke the skill** with your AI agent: ask to use `sci-orchestrator` to draft or format your manuscript for that venue.
 
 See [docs/getting-started.md](docs/getting-started.md) for the full walkthrough.
 
@@ -131,7 +131,7 @@ SciOrchestrator/
 │   ├── getting-started.md
 │   ├── conference-adaptation.md
 │   └── faq.md
-├── .cursor/skills/sci-orchestrator/
+├── skills/sci-orchestrator/
 │   ├── SKILL.md              # Core skill (<500 lines)
 │   ├── reference.md
 │   └── examples.md

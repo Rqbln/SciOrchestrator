@@ -1,6 +1,6 @@
 # Getting Started with SciOrchestrator
 
-This guide walks you from zero to your first venue-adapted manuscript draft in Cursor.
+This guide walks you from zero to your first venue-adapted manuscript draft with any AI agent.
 
 **Time:** ~15 minutes setup + your writing/review time.
 
@@ -8,7 +8,7 @@ This guide walks you from zero to your first venue-adapted manuscript draft in C
 
 ## Prerequisites
 
-- [Cursor](https://cursor.com) (or another Agent that supports project skills in `.cursor/skills/`)
+- An **AI coding agent** or IDE that can load project instructions (skills, rules, or `SKILL.md`)
 - A **target venue** in mind (e.g. NeurIPS 2026, Journal of Finance)
 - **3–5 published papers** from that venue (PDF strongly recommended)
 - Your research inputs: contribution, results, figures, **verified** `references.bib`
@@ -29,7 +29,7 @@ Or add as a submodule inside your paper project:
 git submodule add <url> SciOrchestrator
 ```
 
-The skill lives at `.cursor/skills/sci-orchestrator/` and is available when this folder is in your workspace.
+The skill lives at `skills/sci-orchestrator/` and is available when this folder is in your workspace (point your agent at `SKILL.md`).
 
 ---
 
@@ -85,11 +85,11 @@ Inferred from conference-papers/ (do not hardcode unless overriding)
 
 ---
 
-## Step 4: Invoke the Skill in Cursor
+## Step 4: Invoke the Skill
 
-Open the workspace containing SciOrchestrator and ask explicitly, for example:
+Open the workspace containing SciOrchestrator and ask your agent explicitly, for example:
 
-> Use the **sci-orchestrator** skill. Read `conference-papers/`, generate `venue-profile.yaml`, then draft an NeurIPS-style abstract and introduction from my brief. Apply contribution lock first. No citations except keys in `references.bib`.
+> Use the **sci-orchestrator** skill. Read `skills/sci-orchestrator/SKILL.md`, then `conference-papers/`, generate `venue-profile.yaml`, and draft an abstract and introduction from my brief. Apply contribution lock first. No citations except keys in `references.bib`.
 
 Recommended first commands:
 
@@ -156,9 +156,9 @@ extracted_from:
 
 1. Copy or submodule SciOrchestrator into the project root.
 2. Add your `conference-papers/` and `references.bib` there (or symlink).
-3. Ensure Cursor indexes `.cursor/skills/sci-orchestrator/SKILL.md`.
+3. Tell your agent to load `skills/sci-orchestrator/SKILL.md` (or copy that folder into your tool’s global skills directory if it uses one).
 
-Personal install (all projects): copy `sci-orchestrator/` to `~/.cursor/skills/sci-orchestrator/`.
+**Portable install:** copy `skills/sci-orchestrator/` into any agent runtime that supports skill-style instruction files.
 
 ---
 
@@ -177,4 +177,4 @@ Personal install (all projects): copy `sci-orchestrator/` to `~/.cursor/skills/s
 
 - [conference-adaptation.md](conference-adaptation.md) — how adaptation works
 - [faq.md](faq.md) — common objections
-- [.cursor/skills/sci-orchestrator/examples.md](../.cursor/skills/sci-orchestrator/examples.md) — prompt examples
+- [skills/sci-orchestrator/examples.md](../skills/sci-orchestrator/examples.md) — prompt examples

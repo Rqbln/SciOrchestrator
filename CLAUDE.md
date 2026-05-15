@@ -1,10 +1,10 @@
 # CLAUDE.md — Agent Instructions for SciOrchestrator
 
-This file instructs any AI agent (Claude, Cursor, etc.) working in this repository.
+This file instructs any AI agent (Claude, Codex, Copilot, custom runtimes, etc.) working in this repository.
 
 ## Project Purpose
 
-SciOrchestrator is a **modular Cursor skill** for A*-level scientific manuscripts. It is a **syntactic and structural executor**, not a scientific generator. The researcher owns ideation, claims, data, and bibliography; the agent owns LaTeX structure, typography, venue adaptation, and critical review scaffolding.
+SciOrchestrator is a **modular agent skill** for A*-level scientific manuscripts. It is a **syntactic and structural executor**, not a scientific generator. The researcher owns ideation, claims, data, and bibliography; the agent owns LaTeX structure, typography, venue adaptation, and critical review scaffolding.
 
 ## Five Inviolable Rules
 
@@ -22,7 +22,7 @@ SciOrchestrator is a **modular Cursor skill** for A*-level scientific manuscript
 
 | Path | Role |
 |------|------|
-| `.cursor/skills/sci-orchestrator/SKILL.md` | Core skill — load this for manuscript tasks |
+| `skills/sci-orchestrator/SKILL.md` | Core skill — load this for manuscript tasks |
 | `conference-papers/` | User-provided PDFs/LaTeX from target venue — **required for adaptation** |
 | `prompts/` | System prompts: critic, recommendation, tuning |
 | `schemas/` | JSON schemas for structured module outputs |
@@ -98,4 +98,4 @@ See `references/critique-remediation.md`.
 
 - [README.md](README.md) — public overview
 - [docs/philosophy.md](docs/philosophy.md) — five guarantees (expanded)
-- [.cursor/skills/sci-orchestrator/SKILL.md](.cursor/skills/sci-orchestrator/SKILL.md) — executable skill definition
+- [skills/sci-orchestrator/SKILL.md](skills/sci-orchestrator/SKILL.md) — executable skill definition
