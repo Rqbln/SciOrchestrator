@@ -1,0 +1,234 @@
+# SciOrchestrator — Machine-Readable Architecture Specification
+# Version: 0.1.0
+# Audience: AI agents, CI pipelines, contributors
+# Human-readable companion: docs/architecture.md
+
+skill:
+  metadata:
+    name: sci-orchestrator
+    version: "0.1.0"
+    description: >
+      Modular scientific writing skill. Syntactic and structural executor only.
+      Adapts to any venue via user-supplied reference papers in conference-papers/.
+    domains:
+      - machine_learning
+      - artificial_intelligence
+      - financial_economics
+      - theoretical_cs
+    target_venues_examples:
+      - NeurIPS
+      - ICML
+      - ICLR
+      - AFA
+      - WFA
+      - Journal_of_Finance
+    license: MIT
+    repository_role: base_template  # user adds conference-papers/; skill adapts
+
+  philosophy:
+    positioning: syntactic_and_structural_executor
+    not_a_scientific_generator: true
+    guarantees:
+      - id: ideation_monopoly
+        title: Absolute Monopoly on Ideation
+        enforcement:
+          - require_contribution_lock_before_latex
+          - halt_on_low_confidence
+          - max_clarification_questions: 2
+        violation_behavior: halt_and_ask
+
+      - id: typographic_liberation
+        title: Liberation from Typographic Labor
+        enforcement:
+          - auto_packages: [booktabs, microtype, cleveref, siunitx]
+          - forbid_vertical_table_rules: true
+        researcher_retains:
+          - causal_identification
+          - mathematical_proofs
+          - experimental_design
+
+      - id: zero_hallucination_citations
+        title: Zero-Hallucination Citation Policy
+        enforcement:
+          - citations_only_from_user_bib: true
+          - allow_cite_placeholders_for_existing_keys_only: true
+        violation_behavior: refuse_and_request_bib
+
+      - id: copilot_approval_gates
+        title: Co-Piloting Workflow with Approval Gates
+        enforcement:
+          - uncertainty_tag_required: true
+          - uncertainty_tag_pattern: "REVIEW: Framed .* — adjust if needed"
+          - author_sole_responsibility: true
+        violation_behavior: flag_for_human_review
+
+      - id: reviewer2_sparring
+        title: Reviewer 2 Sparring Partner
+        enforcement:
+          - critic_module_required_before_final_polish: true
+          - critic_does_not_rewrite_science: true
+        violation_behavior: output_critique_only
+
+  workflow:
+    phases:
+      - id: discovery
+        description: Agent detects manuscript task and checks for conference-papers/
+        triggers:
+          - user_requests_paper_writing
+          - user_requests_latex_formatting
+          - user_requests_rebuttal
+
+      - id: activation
+        description: Load sci-orchestrator skill and CLAUDE.md constraints
+        loads:
+          - .cursor/skills/sci-orchestrator/SKILL.md
+          - CLAUDE.md
+
+      - id: execution
+        description: Sequential module pipeline
+        steps:
+          - id: contribution_lock
+            required_inputs:
+              - central_contribution_one_sentence
+            optional_inputs:
+              - experimental_results
+              - figures_tables
+              - verified_bib
+            confidence_levels: [high, medium, low]
+            on_low_confidence: halt_and_clarify
+
+          - id: venue_analysis
+            required_inputs:
+              - conference_papers_directory: conference-papers/
+            min_reference_papers: 3
+            recommended_reference_papers: 5
+            output: venue-profile.yaml
+
+          - id: draft_generation
+            sections_order:
+              - abstract
+              - introduction
+              - related_work
+              - method_or_theory
+              - experiments_or_empirics
+              - conclusion
+            narrative_rule: each_experiment_supports_central_claim
+
+          - id: critic
+            prompt: prompts/critic_system_prompt.txt
+            output_schema: schemas/critic_output.schema.json
+            on_fatal_flaw: clarification_or_halt
+
+          - id: recommendation
+            prompt: prompts/recommendation_system_prompt.txt
+            output_schema: schemas/recommendation_output.schema.json
+
+          - id: tuning
+            prompt: prompts/tuning_system_prompt.txt
+            output_schema: schemas/tuning_output.schema.json
+
+          - id: validation
+            scripts:
+              - validators/validate_outputs.py
+            checks:
+              - json_schema_valid
+              - latex_compiles
+              - page_limit_within_venue_profile
+
+  modules:
+    critic:
+      role: reviewer_2_sparring_partner
+      evaluates:
+        - novelty
+        - technical_validity
+        - clarity
+        - reproducibility
+        - impact
+      domain_specific:
+        ml:
+          - ablation_completeness
+          - baseline_strength
+          - scope_fit
+        finance:
+          - identification_strategy
+          - endogeneity_discussion
+          - confounding_factors
+
+    recommendation:
+      role: actionable_remediation
+      must_not: invent_new_experiments_without_user_data
+
+    tuning:
+      role: latex_typographic_engineering
+      must_not: change_scientific_claims
+
+  constraints:
+    latex:
+      required_packages:
+        - booktabs
+        - microtype
+        - cleveref
+        - siunitx
+      forbidden_patterns:
+        - vertical_table_lines
+        - textbf_for_body_emphasis
+        - hardcoded_figure_equation_numbers
+      preferred_commands:
+        cross_reference: "\\cref{}"
+        emphasis: "\\emph{}"
+        table_rules: ["\\toprule", "\\midrule", "\\bottomrule"]
+
+    citations:
+      hallucination_allowed: false
+      source: user_provided_bib_only
+      placeholder_policy: existing_keys_only
+
+    ethics:
+      ai_as_coauthor: false
+      disclosure_required_when:
+        - venue_llm_policy_requires
+        - ai_used_in_data_pipeline
+      user_must_attest_checklist: true
+
+  venue_profiles:
+    description: >
+      Generated locally from conference-papers/. Not shipped with the repo.
+    file: venue-profile.yaml
+    gitignored: true
+    schema:
+      venue:
+        name: string
+        type: enum[conference, journal]
+        year: integer
+      formatting:
+        page_limit_main: integer
+        columns: enum[one, two]
+        style_file_hint: string
+        anonymization: enum[double_blind, single_blind, none]
+      structure:
+        required_sections: list[string]
+        checklist_required: boolean
+        jel_codes_required: boolean
+      narrative:
+        paradigm: enum[empirical_ml, theoretical, benchmark_dataset, finance_identification]
+        introduction_max_pages: number
+        identification_in_intro: boolean
+      argumentation:
+        ml_ablation_required: boolean
+        finance_causal_claim_required: boolean
+      extracted_from:
+        reference_papers: list[string]  # filenames only, not content
+
+  directories:
+    conference-papers: user_supplied_reference_pdfs
+    prompts: system_prompts_per_module
+    schemas: json_output_contracts
+    assets/examples: few_shot_golden_outputs
+    references: deep_dive_markdown_guides
+    validators: orchestrator_and_validation_scripts
+
+  paths:
+    skill_root: .cursor/skills/sci-orchestrator/
+    skill_file: .cursor/skills/sci-orchestrator/SKILL.md
+    orchestrator: validators/orchestrator.py
+    validator: validators/validate_outputs.py

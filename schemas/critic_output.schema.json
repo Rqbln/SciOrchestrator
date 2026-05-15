@@ -1,0 +1,66 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://sciorchestrator.dev/schemas/critic_output.schema.json",
+  "title": "CriticOutput",
+  "type": "object",
+  "required": [
+    "novelty",
+    "technical_validity",
+    "clarity",
+    "reproducibility",
+    "impact",
+    "fatal_flaws",
+    "major_issues",
+    "minor_issues"
+  ],
+  "properties": {
+    "novelty": { "$ref": "#/$defs/dimension" },
+    "technical_validity": { "$ref": "#/$defs/dimension" },
+    "clarity": { "$ref": "#/$defs/dimension" },
+    "reproducibility": { "$ref": "#/$defs/dimension" },
+    "impact": { "$ref": "#/$defs/dimension" },
+    "fatal_flaws": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/issue" }
+    },
+    "major_issues": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/issue" }
+    },
+    "minor_issues": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/issue" }
+    },
+    "domain_notes": {
+      "type": "object",
+      "properties": {
+        "ml": { "type": "array", "items": { "type": "string" } },
+        "finance": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "overall_recommendation": {
+      "type": "string",
+      "enum": ["reject", "weak_reject", "borderline", "weak_accept", "accept"]
+    }
+  },
+  "$defs": {
+    "dimension": {
+      "type": "object",
+      "required": ["score", "summary"],
+      "properties": {
+        "score": { "type": "integer", "minimum": 1, "maximum": 5 },
+        "summary": { "type": "string" }
+      }
+    },
+    "issue": {
+      "type": "object",
+      "required": ["id", "description"],
+      "properties": {
+        "id": { "type": "string" },
+        "description": { "type": "string" },
+        "section": { "type": "string" },
+        "suggested_fix": { "type": "string" }
+      }
+    }
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "novelty": {
+    "score": 3,
+    "summary": "The gating mechanism is well-motivated but incremental unless ablations isolate position and nonlinearity effects."
+  },
+  "technical_validity": {
+    "score": 4,
+    "summary": "Main perplexity claims are supported; missing variance across seeds for one benchmark."
+  },
+  "clarity": {
+    "score": 4,
+    "summary": "Introduction states contribution early; Figure 1 could label baseline explicitly."
+  },
+  "reproducibility": {
+    "score": 3,
+    "summary": "Compute budget stated; training hyperparameters for MoE variants incomplete in appendix."
+  },
+  "impact": {
+    "score": 4,
+    "summary": "Attention-sink mitigation is timely for efficient LLM training."
+  },
+  "fatal_flaws": [
+    {
+      "id": "F1",
+      "description": "No ablation isolating gating placement (pre- vs post-attention).",
+      "section": "Experiments",
+      "suggested_fix": "Add table comparing gate positions with matched FLOPs."
+    }
+  ],
+  "major_issues": [
+    {
+      "id": "M1",
+      "description": "Strongest baseline is not the current open-source SOTA on MMLU.",
+      "section": "Experiments",
+      "suggested_fix": "Include cited baseline from user results or narrow claim scope."
+    }
+  ],
+  "minor_issues": [
+    {
+      "id": "m1",
+      "description": "Related work lists papers chronologically rather than by mechanism.",
+      "section": "Related Work"
+    }
+  ],
+  "domain_notes": {
+    "ml": ["Checklist item on compute reporting incomplete."],
+    "finance": []
+  },
+  "overall_recommendation": "borderline"
+}

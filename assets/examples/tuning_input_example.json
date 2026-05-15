@@ -1,0 +1,10 @@
+{
+  "venue_profile": "venue-profile.yaml",
+  "files": ["manuscript/experiments.tex"],
+  "rules": {
+    "packages": ["booktabs", "microtype", "cleveref", "siunitx"],
+    "forbid_vertical_table_rules": true,
+    "use_cref_for_figures": true
+  },
+  "notes": "Example input for tuning module — references user LaTeX paths only."
+}

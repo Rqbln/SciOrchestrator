@@ -1,0 +1,8 @@
+# Drop 3–5 PDFs (or LaTeX sources) from your target conference/journal here.
+# The sci-orchestrator skill analyzes these to build venue-profile.yaml.
+#
+# Example:
+#   neurips_2025_oral_1.pdf
+#   neurips_2025_oral_2.pdf
+#
+# Do not commit copyrighted PDFs to public repos without permission.

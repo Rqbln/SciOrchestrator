@@ -1,0 +1,27 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://sciorchestrator.dev/schemas/recommendation_output.schema.json",
+  "title": "RecommendationOutput",
+  "type": "object",
+  "required": ["recommendations"],
+  "properties": {
+    "recommendations": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["issue_id", "section", "action", "priority"],
+        "properties": {
+          "issue_id": { "type": "string" },
+          "section": { "type": "string" },
+          "action": { "type": "string" },
+          "priority": {
+            "type": "string",
+            "enum": ["fatal", "major", "minor"]
+          },
+          "draft_snippet": { "type": "string" },
+          "rationale": { "type": "string" }
+        }
+      }
+    }
+  }
+}

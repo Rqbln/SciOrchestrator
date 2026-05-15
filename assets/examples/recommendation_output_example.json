@@ -1,0 +1,26 @@
+{
+  "recommendations": [
+    {
+      "issue_id": "F1",
+      "section": "Experiments",
+      "action": "add_ablation_table",
+      "priority": "fatal",
+      "rationale": "Reviewers cannot attribute gains to gating position without isolated comparison.",
+      "draft_snippet": "% TODO: insert Table~\\ref{tab:gate-position} from user results.md\n\\begin{table}[t]\\centering\\caption{Ablation on gating position (matched FLOPs).}\\label{tab:gate-position}\\end{table}"
+    },
+    {
+      "issue_id": "M1",
+      "section": "Experiments",
+      "action": "strengthen_baseline_or_narrow_claim",
+      "priority": "major",
+      "rationale": "Headline comparison must use strongest baseline reported in user data."
+    },
+    {
+      "issue_id": "m1",
+      "section": "Related Work",
+      "action": "restructure_by_concept",
+      "priority": "minor",
+      "draft_snippet": "We group prior work into (i) output gating in sequence models, (ii) attention sparsity, and (iii) training stability at scale."
+    }
+  ]
+}

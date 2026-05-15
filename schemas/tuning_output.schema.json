@@ -1,0 +1,32 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://sciorchestrator.dev/schemas/tuning_output.schema.json",
+  "title": "TuningOutput",
+  "type": "object",
+  "required": ["changes_applied", "warnings"],
+  "properties": {
+    "changes_applied": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "latex_snippets": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "file": { "type": "string" },
+          "content": { "type": "string" }
+        }
+      }
+    },
+    "compilation_notes": { "type": "string" },
+    "warnings": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "page_limit_status": {
+      "type": "string",
+      "enum": ["ok", "at_risk", "exceeded", "unknown"]
+    }
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "changes_applied": [
+    "Replaced \\hline grid with booktabs rules in Table 1",
+    "Added siunitx S column spec for metric columns",
+    "Replaced 'Figure 1' with \\cref{fig:arch}"
+  ],
+  "latex_snippets": [],
+  "compilation_notes": "Run latexmk on manuscript/main.tex after edits.",
+  "warnings": [
+    "Possible page limit at risk: main text 8.7 pages (limit 9)"
+  ],
+  "page_limit_status": "at_risk"
+}
